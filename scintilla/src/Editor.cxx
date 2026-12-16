@@ -3315,11 +3315,14 @@ void Editor::CursorUpOrDown(int direction, Selection::selTypes selt) {
 void Editor::AltCursorUpOrDown(int direction, bool extendSelection) {
 	const int pos = sel.IsRectangular() ? sel.Rectangular().caret.Position() : sel.MainCaret();
 	const int line = pdoc->LineFromPosition(pos);
-	const int lineOffset = pos - pdoc->LineStart(line);
+	const int lineOffset = pdoc->GetColumn(pos) - pdoc->GetColumn(pdoc->LineStart(line));
 	const int newLine = line + direction;
 	if ((newLine >= 0) && (newLine < pdoc->LinesTotal()))
 	{
-		const auto newCaretPos = std::min(pdoc->LineStart(newLine) + lineOffset, pdoc->LineEnd(newLine));
+		Sci::Position newCaretPos = pdoc->LineStart(newLine);
+		for (int i = 0; i < lineOffset; ++i)
+			newCaretPos = pdoc->NextPosition(newCaretPos, 1);
+		newCaretPos = std::min(newCaretPos, pdoc->LineEnd(newLine));
 		if (extendSelection)
 		{
 			SelectionPosition caretToUse = sel.Range(sel.Main()).anchor;
