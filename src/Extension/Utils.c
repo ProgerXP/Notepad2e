@@ -321,6 +321,14 @@ LRESULT CALLBACK n2e_ScintillaSubclassWndProc(HWND hwnd, UINT uMsg, WPARAM wPara
       n2e_OnMouseVanishEvent(TRUE);
       break;
 
+    case SCI_INVERTCASE:
+      EditInvertCase(hwnd);
+      break;
+
+    case SCI_TITLECASE:
+      EditTitleCase(hwnd);
+      break;
+
     default:
       break;
   }

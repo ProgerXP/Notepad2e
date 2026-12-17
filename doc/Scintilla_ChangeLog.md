@@ -3061,3 +3061,18 @@ Remove `MoveCaretInsideView(false)`-calls from `Editor::KeyCommand(unsigned int 
 /**Do not move caret on Ctrl+Up/Down #428**
 
 ---
+
+**Case commands to work on empty selection (next word) #319**
+
+[scintilla/include/Scintilla.h]
+
+```
+#define SCI_INVERTCASE 9020
+#define SCI_TITLECASE 9021
+```
+
+[/scintilla/include/Scintilla.h]
+
+/**Case commands to work on empty selection (next word) #319**
+
+---

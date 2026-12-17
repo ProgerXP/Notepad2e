@@ -3176,25 +3176,23 @@ LRESULT MsgCommand(HWND hwnd, WPARAM wParam, LPARAM lParam)
         // [2e]: Copy/Cut to clipboard commands to work on empty selection (next word) #358
         if (iSelLength == 0)
         {
-          if (lParam == SCI_COPY)
+          if (lParam != 0)
             SciCall_SetSkipUIUpdate(1);
           SciCall_SetSel(iWordStart, iWordEnd);
         }
         switch (lParam)
         {
-        case SCI_CUT:
-        case SCI_COPY:
-          SendMessage(hwndEdit, lParam, 0, 0);
-          break;
         case SCI_NULL:
           break;
-        default:
+        case 0:
           SciCall_SetSel(iWordStart, iWordEnd);
+        default:
+          SendMessage(hwndEdit, lParam, 0, 0);
           break;
         }
         if (iSelLength == 0)
         {
-          if (lParam == SCI_COPY)
+          if (lParam != 0)
           {
             SciCall_SetSel(iSelStart, iSelEnd);
             SciCall_SetAnchor(iAnchor);
@@ -3507,8 +3505,7 @@ LRESULT MsgCommand(HWND hwnd, WPARAM wParam, LPARAM lParam)
     case IDM_EDIT_CONVERTUPPERCASE:
       BeginWaitCursor();
       // [2e]: Case commands to work on empty selection (next word) #319
-      SendMessage(hwndMain, WM_COMMAND, MAKELONG(IDM_EDIT_SELECTWORD, 1), SCI_NULL);
-      SendMessage(hwndEdit, SCI_UPPERCASE, 0, 0);
+      SendMessage(hwndMain, WM_COMMAND, MAKELONG(IDM_EDIT_SELECTWORD, 1), SCI_UPPERCASE);
       EndWaitCursor();
       break;
 
@@ -3516,8 +3513,7 @@ LRESULT MsgCommand(HWND hwnd, WPARAM wParam, LPARAM lParam)
     case IDM_EDIT_CONVERTLOWERCASE:
       BeginWaitCursor();
       // [2e]: Case commands to work on empty selection (next word) #319
-      SendMessage(hwndMain, WM_COMMAND, MAKELONG(IDM_EDIT_SELECTWORD, 1), SCI_NULL);
-      SendMessage(hwndEdit, SCI_LOWERCASE, 0, 0);
+      SendMessage(hwndMain, WM_COMMAND, MAKELONG(IDM_EDIT_SELECTWORD, 1), SCI_LOWERCASE);
       EndWaitCursor();
       break;
 
@@ -3525,8 +3521,7 @@ LRESULT MsgCommand(HWND hwnd, WPARAM wParam, LPARAM lParam)
     case IDM_EDIT_INVERTCASE:
       BeginWaitCursor();
       // [2e]: Case commands to work on empty selection (next word) #319
-      SendMessage(hwndMain, WM_COMMAND, MAKELONG(IDM_EDIT_SELECTWORD, 1), SCI_NULL);
-      EditInvertCase(hwndEdit);
+      SendMessage(hwndMain, WM_COMMAND, MAKELONG(IDM_EDIT_SELECTWORD, 1), SCI_INVERTCASE);
       EndWaitCursor();
       break;
 
@@ -3534,8 +3529,7 @@ LRESULT MsgCommand(HWND hwnd, WPARAM wParam, LPARAM lParam)
     case IDM_EDIT_TITLECASE:
       BeginWaitCursor();
       // [2e]: Case commands to work on empty selection (next word) #319
-      SendMessage(hwndMain, WM_COMMAND, MAKELONG(IDM_EDIT_SELECTWORD, 1), SCI_NULL);
-      EditTitleCase(hwndEdit);
+      SendMessage(hwndMain, WM_COMMAND, MAKELONG(IDM_EDIT_SELECTWORD, 1), SCI_TITLECASE);
       EndWaitCursor();
       break;
 

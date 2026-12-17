@@ -1068,6 +1068,8 @@ typedef sptr_t (*SciFnDirect)(sptr_t ptr, unsigned int iMessage, uptr_t wParam, 
 #define SCI_ALTLINEDOWN 9017
 #define SCI_ALTLINEUPEXTEND 9018
 #define SCI_ALTLINEDOWNEXTEND 9019
+#define SCI_INVERTCASE 9020
+#define SCI_TITLECASE 9021
 #define SC_MOD_NONE 0x0
 #define SC_MOD_INSERTTEXT 0x1
 #define SC_MOD_DELETETEXT 0x2
